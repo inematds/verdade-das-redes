@@ -34,7 +34,7 @@ Relatório completo: [relatorios/2026-11-07.md](relatorios/2026-11-07.md). Teste
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
-| 1 | Coleta diária do Instagram e do TikTok (3 marcas do Metricool, janela de 14 dias, uma foto por dia) | `coleta/metricool.sh` | ⚙️ timer `verdade-metricool` 06:30 → 🤖 `claude -p` com o conector `metricool-inematds` |
+| 1 | Coleta diária do Instagram e do TikTok (3 marcas do Metricool, janela de 14 dias, uma foto por dia) | `coleta/metricool.sh` | ⚙️ timer `verdade-metricool` 06:30 → cliente direto do MCP `metricool-inematds` (sem LLM, `metricool-inematds/auto/metricool_direto.py`) |
 | 2 | Coleta semanal do YouTube (tudo o que os canais publicaram nos últimos 60 dias, com views, likes e comentários) | `coleta/youtube.py` | ⚙️ timer `verdade-youtube` segunda 07:00 |
 | 3 | Inventário do que cada canal produziu: vídeos por dia, material coletado (fotos, clipes, satélite) e o que foi para a tela (segundos de clipe real, ilustração, mapa) | `~/projetos/eventosextremospub/auto/inventario.py > dados/producao/eventosextremos.jsonl` (um arquivo por canal em `dados/producao/`) | ⚙️ roda no fim do passo 2 |
 | 4 | Juntar as redes pela mesma peça (o texto do Instagram/TikTok traz o link do YouTube) e montar os números da semana | `coleta/junta.py` | ⚙️ roda no fim do passo 2 |
