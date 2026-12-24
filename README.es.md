@@ -30,6 +30,33 @@ incluidos los fracasos.
 
 Informe completo: [relatorios/2026-11-07.md](relatorios/2026-11-07.md) (en portugués). Pruebas en curso: [testes.md](testes.md) (en portugués).
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Medir solo YouTube no gasta IA y el acceso a los datos es gratuito para este uso. Instagram y TikTok son opcionales: requieren una cuenta en Metricool (consulta el precio en el sitio oficial) y una suscripción de IA, que gasta el límite del plan. La API de pago de IA viene desactivada.
+
+- **🧠 IA:** Solo obtiene los números de Instagram y TikTok mediante el conector de Metricool. Son 3 solicitudes por marca en cada recopilación, y gastan el límite de tu plan.
+- **⚙️ Programa, sin IA:** Los scripts en Python recopilan los datos de YouTube, reúnen las redes y generan el informe de la semana en tu computadora, sin gastar IA.
+- **🔌 Servicio externo:** YouTube Data API: gratuita para este uso. Metricool: servicio externo y opcional, consulta el precio y lo que incluye el plan en el sitio oficial.
+
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir, con números reales, qué funciona en cada red y a decidir qué publicar sin depender de corazonadas. Para eso, recibes lo siguiente:
+
+**Los programas que recopilan y reúnen los números**
+
+- **[Autorización de YouTube](coleta/autorizar.py)**: abre la página de Google para que autorices el acceso de solo lectura y guarda la credencial en tu computadora.
+- **[Recopilación de YouTube](coleta/youtube.py)**: lee los videos de los últimos 60 días de cada canal y guarda título, duración, vistas, likes y comentarios.
+- **[Recopilación de Instagram y TikTok](coleta/metricool.sh)**: busca en Metricool, el panel que reúne las redes, los números de los últimos 14 días y guarda una copia por día.
+- **[Informe de la semana](coleta/junta.py)**: reúne la misma pieza en las tres redes mediante el enlace de YouTube en el texto de la publicación y arma tablas por canal y formato.
+
+**Lo que viene incluido**
+
+- **[Estudio de los canales (en portugués)](relatorios/2026-11-07.md)**: muestra por qué un canal crece y otros no, con números, hipótesis por confirmar y reglas prácticas.
+- **[Ejemplo de informe semanal (en portugués)](relatorios/semana-2026-11-07.md)**: muestra un informe con datos reales: vistas por canal, la misma pieza en cada red y el top 10.
+- **[Ficha de pruebas](testes.md)**: registra cada prueba con hipótesis, fechas de inicio y fin, estado y resultado; ya incluye tres como ejemplo.
+- **[Verificación de los datos](auto/salvar_metricas.py)**: verifica que la respuesta de Metricool haya llegado con todas las filas indicadas y solo entonces guarda los números.
+- **[Elección de la IA](auto/ia.yaml)**: define qué IA hace la recopilación de Metricool en el modo opcional con IA; el uso de pago por API viene desactivado.
+
 ## El proceso, de principio a fin
 
 | # | Paso | Comando | Quién |

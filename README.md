@@ -30,6 +30,33 @@ inclusive dos fracassos.
 
 Relatório completo: [relatorios/2026-11-07.md](relatorios/2026-11-07.md). Testes em andamento: [testes.md](testes.md).
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Medir só o YouTube não gasta IA e o acesso aos dados é gratuito para este uso. Instagram e TikTok são opcionais: pedem conta no Metricool (confira o preço no site oficial) e assinatura de IA, que gasta o limite do plano. A API paga de IA vem desligada.
+
+- **🧠 IA:** Só busca os números de Instagram e TikTok pelo conector do Metricool. São 3 pedidos por marca a cada coleta, e gastam o limite do seu plano.
+- **⚙️ Programa, sem IA:** Os scripts em Python coletam o YouTube, juntam as redes e montam o relatório da semana no seu computador, sem gastar IA.
+- **🔌 Serviço externo:** YouTube Data API: gratuita para este uso. Metricool: serviço externo e opcional, confira o preço e o que o plano inclui no site oficial.
+
+## O que vem no kit
+
+Este kit serve para você descobrir, com números reais, o que funciona em cada rede e decidir o que postar sem depender de palpite. Para isso, você recebe:
+
+**Os programas que coletam e juntam os números**
+
+- **[Autorização do YouTube](coleta/autorizar.py)**: abre a página do Google para você autorizar o acesso só de leitura e grava a credencial no seu computador.
+- **[Coleta do YouTube](coleta/youtube.py)**: lê os vídeos dos últimos 60 dias de cada canal e guarda título, duração, views, likes e comentários.
+- **[Coleta do Instagram e do TikTok](coleta/metricool.sh)**: busca no Metricool, painel que reúne as redes, os números dos últimos 14 dias e guarda uma cópia por dia.
+- **[Relatório da semana](coleta/junta.py)**: junta a mesma peça nas três redes pelo link do YouTube no texto do post e monta tabelas por canal e formato.
+
+**O que vem junto**
+
+- **[Estudo dos canais](relatorios/2026-11-07.md)**: mostra por que um canal cresce e outros não, com números, hipóteses a confirmar e regras práticas.
+- **[Exemplo de relatório semanal](relatorios/semana-2026-11-07.md)**: mostra um relatório com dados reais: views por canal, a mesma peça em cada rede e o top 10.
+- **[Ficha de testes](testes.md)**: registra cada teste com hipótese, datas de início e fim, status e resultado; já traz três como exemplo.
+- **[Conferência dos dados](auto/salvar_metricas.py)**: confere se a resposta do Metricool veio com todas as linhas informadas e só então salva os números.
+- **[Escolha da IA](auto/ia.yaml)**: define qual IA faz a coleta do Metricool no modo opcional com IA; o uso pago por API vem desligado.
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando | Quem |

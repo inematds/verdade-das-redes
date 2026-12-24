@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -139,7 +139,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>A verdade das redes é um estudo aberto que junta os números reais dos canais da INEMA no YouTube, no Instagram e no TikTok. Serve para quem cria conteúdo e quer saber o que funciona de verdade, com dados, e não com promessa de guru. Um robô coleta os números todo dia e toda semana, junta a mesma peça nas três redes e gera um relatório. Para só aprender, basta ler os achados. Para rodar nos seus canais, você precisa de Python, de um projeto no Google Cloud com a API do YouTube ligada e, para Instagram e TikTok, do Claude Code com o conector do Metricool.</p>
 </div></section><section id="video" data-gv-secao hidden><div class="wrap"><p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amb,var(--fill,#FACC15));margin:0 0 6px">Vídeos</p><h2>Veja o projeto em vídeo</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -185,6 +185,54 @@
     <span>Relatório da semana</span><span class="arr">→</span>
     <span>Novo teste com data</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. Medir só o YouTube não gasta IA e o acesso aos dados é gratuito para este uso. Instagram e TikTok são opcionais: pedem conta no Metricool (confira o preço no site oficial) e assinatura de IA, que gasta o limite do plano. A API paga de IA vem desligada.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Só busca os números de Instagram e TikTok pelo conector do Metricool. São 3 pedidos por marca a cada coleta, e gastam o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Os scripts em Python coletam o YouTube, juntam as redes e montam o relatório da semana no seu computador, sem gastar IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>YouTube Data API: gratuita para este uso. Metricool: serviço externo e opcional, confira o preço e o que o plano inclui no site oficial.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Criar a autorização de leitura do YouTube</td><td data-l="Quem faz">🙋 você, no Google Cloud</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Coletar os números do YouTube</td><td data-l="Quem faz">🔌 YouTube Data API</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Descobrir o ID da sua marca no Metricool (opcional)</td><td data-l="Quem faz">🧠 Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Coletar Instagram e TikTok (opcional)</td><td data-l="Quem faz">🧠 IA da assinatura, com o conector do Metricool</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>modelo</code></td></tr>
+<tr><td data-l="Etapa">Juntar as redes e gerar o relatório da semana</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ler as tabelas e tirar as conclusões</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Na coleta de Instagram e TikTok, <code>motor</code> e <code>modelo</code> ficam em <code>auto/ia.yaml</code>, que vem configurado para o Codex: ajuste para a sua assinatura. Mais marcas e coleta todo dia gastam mais do plano.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você descobrir, com números reais, o que funciona em cada rede e decidir o que postar sem depender de palpite. Para isso, você recebe tudo o que está na lista abaixo. O estudo é aberto: para aprender, basta ler; para medir os seus canais, você precisa de Python e de acesso às suas próprias contas.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Os programas que coletam e juntam os números</h3>
+<ul class="lista sim">
+<li><div><strong>Autorização do YouTube</strong><span>abre a página do Google para você autorizar o acesso só de leitura e grava a credencial no seu computador.</span></div></li>
+<li><div><strong>Coleta do YouTube</strong><span>lê os vídeos dos últimos 60 dias de cada canal e guarda título, duração, views, likes e comentários.</span></div></li>
+<li><div><strong>Coleta do Instagram e do TikTok</strong><span>busca no Metricool, painel que reúne as redes, os números dos últimos 14 dias e guarda uma cópia por dia.</span></div></li>
+<li><div><strong>Relatório da semana</strong><span>junta a mesma peça nas três redes pelo link do YouTube no texto do post e monta tabelas por canal e formato.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Estudo dos canais</strong><span>mostra por que um canal cresce e outros não, com números, hipóteses a confirmar e regras práticas.</span></div></li>
+<li><div><strong>Exemplo de relatório semanal</strong><span>mostra um relatório com dados reais: views por canal, a mesma peça em cada rede e o top 10.</span></div></li>
+<li><div><strong>Ficha de testes</strong><span>registra cada teste com hipótese, datas de início e fim, status e resultado; já traz três como exemplo.</span></div></li>
+<li><div><strong>Conferência dos dados</strong><span>confere se a resposta do Metricool veio com todas as linhas informadas e só então salva os números.</span></div></li>
+<li><div><strong>Escolha da IA</strong><span>define qual IA faz a coleta do Metricool no modo opcional com IA; o uso pago por API vem desligado.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

@@ -30,6 +30,33 @@ including the failures.
 
 Full report: [relatorios/2026-11-07.md](relatorios/2026-11-07.md) (in Portuguese). Tests in progress: [testes.md](testes.md) (in Portuguese).
 
+## How much it costs
+
+The guide and the kit are free. Measuring only YouTube uses no AI, and access to the data is free for this use. Instagram and TikTok are optional: they require a Metricool account (check the price on the official site) and an AI subscription, which uses up your plan's limit. The paid AI API comes turned off.
+
+- **🧠 AI:** It only fetches the Instagram and TikTok numbers through the Metricool connector. That's 3 requests per brand on each collection, and they use up your plan's limit.
+- **⚙️ Software, no AI:** The Python scripts collect the YouTube data, match the platforms, and build the weekly report on your computer, without using AI.
+- **🔌 External service:** YouTube Data API: free for this use. Metricool: an external, optional service, check the price and what the plan includes on the official site.
+
+## What’s in the kit
+
+This kit helps you find out, with real numbers, what works on each platform and decide what to post without relying on guesswork. Here’s what you get:
+
+**The programs that collect and combine the numbers**
+
+- **[YouTube authorization](coleta/autorizar.py)**: opens the Google page so you can authorize read-only access and saves the credential on your computer.
+- **[YouTube collection](coleta/youtube.py)**: reads the videos from the last 60 days of each channel and stores title, duration, views, likes, and comments.
+- **[Instagram and TikTok collection](coleta/metricool.sh)**: pulls the numbers for the last 14 days from Metricool, a dashboard that brings the platforms together, and keeps one copy per day.
+- **[Weekly report](coleta/junta.py)**: matches the same piece of content across all three platforms using the YouTube link in the post text and builds tables by channel and format.
+
+**What comes with it**
+
+- **[Channel study (in Portuguese)](relatorios/2026-11-07.md)**: shows why one channel grows and others don't, with numbers, hypotheses to confirm, and practical rules.
+- **[Sample weekly report (in Portuguese)](relatorios/semana-2026-11-07.md)**: shows a report with real data: views by channel, the same piece of content on each platform, and the top 10.
+- **[Test log](testes.md)**: records each test with hypothesis, start and end dates, status, and result; it already includes three as examples.
+- **[Data check](auto/salvar_metricas.py)**: checks whether the Metricool response came with all the reported rows and only then saves the numbers.
+- **[AI selection](auto/ia.yaml)**: defines which AI handles the Metricool collection in the optional AI mode; paid API usage comes turned off.
+
 ## The process, from start to finish
 
 | # | Step | Command | Who |

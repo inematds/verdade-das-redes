@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 <nav><div class="wrap">
@@ -139,7 +139,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">In short</span>
+  <span class="kicker chip">What this kit is for</span>
   <p>The truth about social media is an open study that brings together real numbers from INEMA channels on YouTube, Instagram, and TikTok. It is for content creators who want to know what really works, based on data rather than guru promises. A bot collects the numbers daily and weekly, matches the same piece of content across all three platforms, and generates a report. If you just want to learn, read the findings. To run it on your own channels, you need Python, a Google Cloud project with the YouTube API enabled, and Claude Code with the Metricool connector for Instagram and TikTok.</p>
 </div></section><section id="video" data-gv-secao hidden><div class="wrap"><p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amb,var(--fill,#FACC15));margin:0 0 6px">Videos</p><h2>See the project on video</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -185,6 +185,54 @@
     <span>Weekly report</span><span class="arr">→</span>
     <span>New dated test</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">How much it costs</span>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. Measuring only YouTube uses no AI, and access to the data is free for this use. Instagram and TikTok are optional: they require a Metricool account (check the price on the official site) and an AI subscription, which uses up your plan's limit. The paid AI API comes turned off.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>It only fetches the Instagram and TikTok numbers through the Metricool connector. That's 3 requests per brand on each collection, and they use up your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The Python scripts collect the YouTube data, match the platforms, and build the weekly report on your computer, without using AI.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>YouTube Data API: free for this use. Metricool: an external, optional service, check the price and what the plan includes on the official site.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Create the YouTube read authorization</td><td data-l="Who does it">🙋 you, in Google Cloud</td><td data-l="What it uses">free</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Collect the YouTube numbers</td><td data-l="Who does it">🔌 YouTube Data API</td><td data-l="What it uses">free</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Find your brand ID in Metricool (optional)</td><td data-l="Who does it">🧠 Claude Code</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Collect Instagram and TikTok (optional)</td><td data-l="Who does it">🧠 Subscription AI, with the Metricool connector</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>modelo</code></td></tr>
+<tr><td data-l="Step">Match the platforms and generate the weekly report</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Read the tables and draw the conclusions</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+</table></div>
+<p class="cu-n">For Instagram and TikTok collection, <code>motor</code> and <code>modelo</code> are set in <code>auto/ia.yaml</code>, which comes configured for Codex: adjust it for your subscription. More brands and daily collection use more of your plan.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">What’s in the kit</span>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you find out, with real numbers, what works on each platform and decide what to post without relying on guesswork. You get everything in the list below. The study is open: to learn, just read it; to measure your own channels, you need Python and access to your own accounts.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The programs that collect and combine the numbers</h3>
+<ul class="lista sim">
+<li><div><strong>YouTube authorization</strong><span>opens the Google page so you can authorize read-only access and saves the credential on your computer.</span></div></li>
+<li><div><strong>YouTube collection</strong><span>reads the videos from the last 60 days of each channel and stores title, duration, views, likes, and comments.</span></div></li>
+<li><div><strong>Instagram and TikTok collection</strong><span>pulls the numbers for the last 14 days from Metricool, a dashboard that brings the platforms together, and keeps one copy per day.</span></div></li>
+<li><div><strong>Weekly report</strong><span>matches the same piece of content across all three platforms using the YouTube link in the post text and builds tables by channel and format.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What comes with it</h3>
+<ul class="lista sim">
+<li><div><strong>Channel study (in Portuguese)</strong><span>shows why one channel grows and others don't, with numbers, hypotheses to confirm, and practical rules.</span></div></li>
+<li><div><strong>Sample weekly report (in Portuguese)</strong><span>shows a report with real data: views by channel, the same piece of content on each platform, and the top 10.</span></div></li>
+<li><div><strong>Test log</strong><span>records each test with hypothesis, start and end dates, status, and result; it already includes three as examples.</span></div></li>
+<li><div><strong>Data check</strong><span>checks whether the Metricool response came with all the reported rows and only then saves the numbers.</span></div></li>
+<li><div><strong>AI selection</strong><span>defines which AI handles the Metricool collection in the optional AI mode; paid API usage comes turned off.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">
