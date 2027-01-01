@@ -30,7 +30,10 @@ falhas=0
 # VR_COLETA=llm volta ao caminho antigo (Codex/Claude pelo ia_motor).
 DIRETO=${VR_DIRETO:-$HOME/projetos/metricool-inematds/auto/metricool_direto.py}
 if [ "${VR_COLETA:-direto}" = direto ] && [ -f "$DIRETO" ]; then
-  python3 "$DIRETO" marcas >/dev/null; rc=$?   # confere ownerUsername = inematds@gmail.com
+  # Confere a conta dona e guarda a lista de marcas e redes ligadas (painel do v3: "ligações do Metricool").
+  LISTA="$RAIZ/dados/metricool/marcas.json"
+  python3 "$DIRETO" marcas >"$LISTA.novo"; rc=$?
+  [ $rc = 0 ] && [ -s "$LISTA.novo" ] && mv -f "$LISTA.novo" "$LISTA"
   [ $rc = 4 ] && echo "AVISO: login do Metricool vencido; o Nei roda: $DIRETO login"
   [ $rc = 0 ] || { echo "fim: conta do Metricool não confirmada (código $rc) -> $OUT"; exit 9; }
 fi
